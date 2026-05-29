@@ -1,40 +1,63 @@
-# We are using map function to apply a
-# function to all it elements of an iterable (like a list).
-# The map function returns a map object (which is an iterator), 
-# so we need to convert it to a list or another iterable type.
+"""
+🚀 FUNCTIONAL PROGRAMMING IN PYTHON
+===================================
+Lambda expressions, Map, and Filter allow for writing concise, powerful, 
+and readable code. These are often used in data processing.
+"""
 
-def square(x):
-    return x**2
-num = [1,2,3,4,5]
-squared = list(map(square,num))
-print(squared)
-def str(s):
-    if len(s)%2 == 0:
-        return s.upper()
-    else:
-        return s.lower()
-name = ["Aditya", "Sumit", "Aman", "Yohan"]
-str_list = list(map(str, name))
-print(str_list)
-# Now we will use filter function to filter out elements from an iterable
-# based on a condition.
-# The filter function returns a filtered object (which is an iterator),
-# so we need to convert it to a list or another iterable type.
-def is_even(y):
-    return y%2 == 0
-num = [1,2,3,4,5,6,7,8]
-even_num = list(filter(is_even, num))
-print(even_num)
-# Now we will use lambda experssion to create samll anonymous functions.
-# Lambda function are often used with map and filter functions.
-#example
-def sqx(x):
-    return x**2
-#same function using lambda experssion
+# -----------------------------------------------------------------------------
+# 1. LAMBDA EXPRESSIONS (Anonymous Functions)
+# -----------------------------------------------------------------------------
+# Syntax: lambda arguments : expression
+# Lambdas are one-line functions without a name.
 
-square = lambda num: num**2
-square(2)
-#output 4
-# Now we will use lambda expression with map function
-list(map(lambda x: x**2, [1,2,3,4,5]))
+square = lambda n: n**2
+print(f"Square of 5: {square(5)}")
 
+add = lambda a, b: a + b
+print(f"Sum of 10 + 20: {add(10, 20)}")
+
+# -----------------------------------------------------------------------------
+# 2. THE MAP FUNCTION
+# -----------------------------------------------------------------------------
+# Applies a given function to each item in an iterable.
+# map(function, iterable)
+
+nums = [1, 2, 3, 4, 5]
+
+# Using a standard function
+def cube(x): return x**3
+cubes = list(map(cube, nums))                        # Returns [1, 8, 27, 64, 125]
+print(f"Cubes: {cubes}")
+
+# Using a lambda (Cleaner)
+power_of_two = list(map(lambda n: 2**n, nums))      # Returns [2, 4, 8, 16, 32]
+print(f"Powers of 2: {power_of_two}")
+
+# -----------------------------------------------------------------------------
+# 3. THE FILTER FUNCTION
+# -----------------------------------------------------------------------------
+# Filters elements that satisfy a condition (return True).
+# filter(function_returning_bool, iterable)
+
+numbers = range(1, 11)
+
+# Filter even numbers
+evens = list(filter(lambda x: x % 2 == 0, numbers))  # Keeps [2, 4, 6, 8, 10]
+print(f"Evens: {evens}")
+
+# Filter words longer than 3 letters
+words = ["cat", "apple", "dog", "python"]
+long_words = list(filter(lambda w: len(w) > 3, words)) # Keeps ["apple", "python"]
+print(f"Long words: {long_words}")
+
+# -----------------------------------------------------------------------------
+# 4. PRACTICAL WORKFLOW
+# -----------------------------------------------------------------------------
+# Combining Map and Filter
+# Problem: Take odd numbers from a list and square them.
+
+init_list = [1, 2, 3, 4, 5, 6]
+# Process: Filter [1, 3, 5] -> Map [1, 9, 25]
+result = list(map(lambda x: x**2, filter(lambda x: x % 2 != 0, init_list)))
+print(f"Squared Odds: {result}")

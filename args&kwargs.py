@@ -1,34 +1,58 @@
-# In this code we will be understanding *args and **kwargs in Python.
-# *args allows you to pass a variable number of positional arguments to a function.
-#  **kwargs allows you to pass a variable number of keyword arguments to a function.
+"""
+📦 MASTERING *ARGS & **KWARGS
+=============================
+Flexibility in function parameters allows you to pass as many arguments 
+as you need.
+"""
 
-def add(*args):
-    for item in args:
-        print(item)
+# -----------------------------------------------------------------------------
+# 1. *ARGS (Positional Arguments)
+# -----------------------------------------------------------------------------
+# Inside the function, 'args' is treated as a TUPLE.
+# Use this when you don't know how many values will be passed.
+
+def multi_sum(*args):
+    """Adds any number of integers."""
+    print(f"Received Tuple: {args}")                 # args is a TUPLE (e.g., (1, 10, 100))
     return sum(args)
 
-print(add(1, 2, 3, 4, 5))
+print(f"Total: {multi_sum(1, 10, 100)}")
 
-def myfunc(**kwargs):
-    print(kwargs)
-    if 'fruit' in kwargs:
-            print("My favourite fruit is {}".format(kwargs['fruit']))
-    else:
-            print("No fruit found")
+# -----------------------------------------------------------------------------
+# 2. **KWARGS (Keyword Arguments)
+# -----------------------------------------------------------------------------
+# Inside the function, 'kwargs' is treated as a DICTIONARY.
+# Use this for named parameters.
 
+def profile(**kwargs):
+    """Prints user metadata."""
+    print(f"Received Dictionary: {kwargs}")          # kwargs is a DICTIONARY (e.g., {'name': 'Aditya', ...})
+    for key, val in kwargs.items():
+        print(f"  {key.capitalize()}: {val}")
 
-myfunc(fruit='apple', veggie='lettuce', jelly='grape')
+profile(name="Aditya", level="Senior", region="India")
 
-def myfunc2(*args, **kwargs):
-      print("I would like {} {}".format(args[0], kwargs['food']))
-myfunc2(1,2, 3, food = "sandwich")
-def myfunc(s):
-    result = []
-    for i, c in enumerate(s):
-        if i % 2 == 0:
-            result.append(c.upper())
-        else:
-            result.append(c.lower())
-    return ''.join(result)
+# -----------------------------------------------------------------------------
+# 3. COMBINING ARGUMENTS
+# -----------------------------------------------------------------------------
+# The order MUST be: 1. Positional, 2. *args, 3. Keyword, 4. **kwargs
 
-print(myfunc("Aditya"))  # Output: AdItYa
+def master_func(fixed, *args, default="empty", **kwargs):
+    print(f"\n--- Master Func Execution ---")
+    print(f"Fixed:   {fixed}")
+    print(f"Args:    {args}")
+    print(f"Default: {default}")
+    print(f"Kwargs:  {kwargs}")
+
+master_func("Project-A", 1, 2, 3, status="In Progress", Priority="High")
+
+# -----------------------------------------------------------------------------
+# 4. UNPACKING OPERATORS
+# -----------------------------------------------------------------------------
+# You can also use * and ** to unpack lists/dicts into function calls.
+
+my_list = [5, 10, 15]
+my_dict = {"a": 1, "b": 2}
+
+def demo(x, y, z): return x + y + z
+print(f"\nUnpacked List Result: {demo(*my_list)}")
